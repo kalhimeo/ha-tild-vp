@@ -137,6 +137,17 @@
         name: AnteaVS
         identifiers: AnteaVS
 
+- sensor:
+    name: Code erreur
+    state_topic: "anteavs_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: anteavs_XXXXXXXXXXX.error
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/antea-vs
+        manufacturer: CCEI
+        model: AnteaVS
+        name: AnteaVS
+        identifiers: AnteaVS
+
 # AnteaVS Configuration End
 
 # Phileox Configuration Begin
@@ -398,6 +409,34 @@
         name: Phileo VP
         identifiers: Phileo VP
 
+- sensor:
+    name: Code erreur
+    state_topic: "phileox_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.error
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
+        manufacturer: CCEI
+        model: Phileo VP
+        name: Phileo VP
+        identifiers: Phileo VP
+        
+- binary_sensor:
+    name: Dose journalière atteinte
+    state_topic: "phileox_XXXXXXXXXXX/u32_r/error/value/reported"
+    unique_id: phileox_XXXXXXXXXXX.error_bit31
+    value_template: >-
+        {%- if (value | int(0) | bitwise_and(2147483648)) > 0 -%}
+          ON
+        {%- else -%}
+          OFF
+        {%- endif -%}
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
+        manufacturer: CCEI
+        model: Phileo VP
+        name: Phileo VP
+        identifiers: Phileo VP
+
 # Phileox Configuration End
 
 # Oxeox Configuration Begin
@@ -634,6 +673,34 @@
     unique_id: oxeox_XXXXXXXXXXX.winter_mode
     payload_off: "0"
     payload_on: "1"
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
+        manufacturer: CCEI
+        model: Oxeo VP
+        name: Oxeo VP
+        identifiers: Oxeo VP
+
+- sensor:
+    name: Code erreur
+    state_topic: "oxeox_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: oxeox_XXXXXXXXXXX.error
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
+        manufacturer: CCEI
+        model: Oxeo VP
+        name: Oxeo VP
+        identifiers: Oxeo VP
+        
+- binary_sensor:
+    name: Dose journalière atteinte
+    state_topic: "oxeox_XXXXXXXXXXX/u32_r/error/value/reported"
+    unique_id: oxeox_XXXXXXXXXXX.error_bit31
+    value_template: >-
+        {%- if (value | int(0) | bitwise_and(2147483648)) > 0 -%}
+          ON
+        {%- else -%}
+          OFF
+        {%- endif -%}
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
         manufacturer: CCEI
@@ -918,7 +985,7 @@
     name: "Filtration Marche Continue"
     state_topic: "tild_XXXXXXXXXXX/u16_w/filt_state/info/reported"
     command_topic: "tild_XXXXXXXXXXX/u16_w/filt_state/info/desired"
-    unique_id: "tild_XXXXXXXXXXX.filt_state"
+    unique_id: "tild_XXXXXXXXXXX.filt_state_continuous"
     payload_on: 1
     payload_off: 0
     value_template: >-
@@ -988,6 +1055,25 @@
         name: Tild VP
         identifiers: Tild VP
 
+## Doit être à adapter suivant ces informations :
+#Bit 0	1	Marche Continue (0 = Programme / Plages horaires, 1 = Marche continue / Permanent)
+#Bit 1	2	Asservi à la filtration	(0 = Indépendant, 1 = Asservi)
+#Bit 2	4	Forcer la filtration (0 = Non, 1 = Oui)
+#Bit 3	8	Mode de régulation (0 = Manuel, 1 = Régulation Tild) 
+#Bit 4	16	Condition Température Mini (0 = Non, 1 = Oui)
+#Bit 5	32	Condition Consigne ORP (0 = Non, 1 = Oui)
+
+# Exemples : 
+#• 0 → Programme (Libre)
+#• 1 → Marche Continue (Libre)
+#• 2 → Programme (Asservi)
+#• 3 → Marche Continue (Asservi)
+#• 10 → Programme (Asservi, Régul. active)
+#• 11 → Marche Continue (Asservi, Régul. active)
+#• 14 → Programme (Asservi, Forcer filtration, Régul. active)
+#• 15 → Marche Continue (Asservi, Forcer filtration, Régul. active)
+#• 63 → Marche Continue (Asservi, Forcer filtration, Régul. active, Temp. Mini, Consigne ORP)
+
 - switch:
     name: Auxiliaire Marche Continue
     state_topic: "tild_XXXXXXXXXXX/u16_w/aux_conf/info/reported"
@@ -996,23 +1082,15 @@
     payload_off: 14
     payload_on: 15
     value_template: >-
-        {%- set mapper = {
-          '0': 14,
-          '1': 14,
-          '2': 14,
-          '3': 15,
-          '10': 14,
-          '11': 15,
-          '14': 14,
-          '15': 15
-        } -%}
-        {{ mapper.get(value, 'unknown (' ~ value ~ ')') }}
+        {{ 15 if (value | int(0) | bitwise_and(1)) > 0 else 14 }}
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
         manufacturer: CCEI
         model: Tild VP
         name: Tild VP
         identifiers: Tild VP
+
+# Avec AUX comme PAC, Traitement ou Surpresseur -> Toujours Asservi et Régulation Tild
 
 - select:
     name: Auxiliaire Mode Fonctionnement
@@ -1046,6 +1124,28 @@
         model: Tild VP
         name: Tild VP
         identifiers: Tild VP
+
+- sensor:
+    name: "Statut Auxiliaire"
+    unique_id: tild_XXXXXXXXXXX.aux_state_detail
+    state_topic: "tild_XXXXXXXXXXX/u8_r/aux_state/info/reported"
+    value_template: >-
+        {%- set mapper = {
+          '0': 'Arrêté',
+          '1': 'Active - Asservi à la filtration',
+          '2': 'Arrêté - Consigne de température atteinte',
+          '3': 'Arrêté - Sous la température minimum',
+          '4': 'Arrêté - Démarrage imminent',
+          '5': 'Arrêté - Mesure redox incorrecte',
+          '16': 'Arrêté'
+        } -%}
+        {{ mapper.get(value, 'unknown (' ~ value ~ ')') }}
+    device:
+      configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
+      manufacturer: CCEI
+      model: Tild VP
+      name: Tild VP
+      identifiers: Tild VP
 
 - binary_sensor:
     name: État Auxiliaire 
@@ -1263,6 +1363,17 @@
     enabled_by_default: false
     value_template: >-
         {{ (value | as_datetime | as_local).isoformat() }}
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
+        manufacturer: CCEI
+        model: Tild VP
+        name: Tild VP
+        identifiers: Tild VP
+
+- sensor:
+    name: Code erreur
+    state_topic: "tild_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: tild_XXXXXXXXXXX.error
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
         manufacturer: CCEI
