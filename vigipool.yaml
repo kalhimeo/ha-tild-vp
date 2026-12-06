@@ -3,8 +3,12 @@
 
 - sensor:
     name: RSSI
-    state_topic: "anteavs_XXXXXXXXXX/i8_r/rssi/info/reported"
-    unique_id: anteavs_XXXXXXXXXX.rssi
+    state_topic: "anteavs_XXXXXXXXXXX/i8_r/rssi/info/reported"
+    unique_id: anteavs_XXXXXXXXXXX.rssi
+    device_class: signal_strength
+    unit_of_measurement: "dBm"
+    state_class: measurement
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/antea-vs
@@ -15,8 +19,9 @@
 
 - sensor:
     name: ID
-    state_topic: "anteavs_XXXXXXXXXX/s44_r/device_id/info/reported"
-    unique_id: anteavs_XXXXXXXXXX.device_id
+    state_topic: "anteavs_XXXXXXXXXXX/s44_r/device_id/info/reported"
+    unique_id: anteavs_XXXXXXXXXXX.device_id
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/antea-vs
@@ -27,8 +32,9 @@
 
 - sensor:
     name: Numéro de série
-    state_topic: "anteavs_XXXXXXXXXX/s33_r/serial_num/info/reported"
-    unique_id: anteavs_XXXXXXXXXX.serial_num
+    state_topic: "anteavs_XXXXXXXXXXX/s33_r/serial_num/info/reported"
+    unique_id: anteavs_XXXXXXXXXXX.serial_num
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/antea-vs
@@ -39,11 +45,12 @@
 
 - sensor:
     name: Version du firmware
-    state_topic: "anteavs_XXXXXXXXXX/u16_r/sw_vers/info/reported"
-    unique_id: anteavs_XXXXXXXXXX.sw_vers
+    state_topic: "anteavs_XXXXXXXXXXX/u16_r/sw_vers/info/reported"
+    unique_id: anteavs_XXXXXXXXXXX.sw_vers
+    entity_category: diagnostic
     enabled_by_default: false
     value_template: >-
-        {{ float('%0x' % value | int(0))/100 }}
+        {{ '%.2f' | format((('%0x' % (value | int(0))) | float) / 100) }}
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/antea-vs
         manufacturer: CCEI
@@ -53,9 +60,22 @@
 
 - sensor:
     name: Version du matériel
-    state_topic: "anteavs_XXXXXXXXXX/u8_r/hw_vers/info/reported"
-    unique_id: anteavs_XXXXXXXXXX.hw_vers
+    state_topic: "anteavs_XXXXXXXXXXX/u8_r/hw_vers/info/reported"
+    unique_id: anteavs_XXXXXXXXXXX.hw_vers
+    entity_category: diagnostic
     enabled_by_default: false
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/antea-vs
+        manufacturer: CCEI
+        model: AnteaVS
+        name: AnteaVS
+        identifiers: AnteaVS
+
+- sensor:
+    name: Code erreur
+    state_topic: "anteavs_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: anteavs_XXXXXXXXXXX.error
+    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/antea-vs
         manufacturer: CCEI
@@ -71,8 +91,9 @@
 
 - sensor:
     name: Vitesse de filtration
-    state_topic: anteavs_XXXXXXXXXX/u8_w/filt_speed/info/reported
-    unique_id: anteavs_XXXXXXXXXX.filt_speed
+    state_topic: anteavs_XXXXXXXXXXX/u8_w/filt_speed/info/reported
+    unique_id: anteavs_XXXXXXXXXXX.filt_speed
+    icon: mdi:speedometer
     value_template: >-
         {%- set mapper = {
           '0': 'Arrêtée',
@@ -93,9 +114,10 @@
 
 - select:
     name: Vitesse de filtration
-    state_topic: anteavs_XXXXXXXXXX/u8_w/filt_speed/info/reported
-    command_topic: "anteavs_XXXXXXXXXX/u8_w/filt_speed/info/desired"
-    unique_id: anteavs_XXXXXXXXXX.filt_speed_select
+    state_topic: anteavs_XXXXXXXXXXX/u8_w/filt_speed/info/reported
+    command_topic: "anteavs_XXXXXXXXXXX/u8_w/filt_speed/info/desired"
+    unique_id: anteavs_XXXXXXXXXXX.filt_speed_select
+    icon: mdi:speedometer
     options:
         - "Auto"
         - "Éco"
@@ -129,24 +151,14 @@
 
 - switch:
     name: Mode Skimmer
-    state_topic: anteavs_XXXXXXXXXX/u8_w/filt_skim/info/reported
-    command_topic: "anteavs_XXXXXXXXXX/u8_w/filt_skim/info/desired"
-    unique_id: anteavs_XXXXXXXXXX.filt_skim
+    state_topic: anteavs_XXXXXXXXXXX/u8_w/filt_skim/info/reported
+    command_topic: "anteavs_XXXXXXXXXXX/u8_w/filt_skim/info/desired"
+    unique_id: anteavs_XXXXXXXXXXX.filt_skim
+    icon: mdi:wave
     payload_off: "128"
     payload_on: "1"
     state_on: "129"
     state_off: "0"
-    device:
-        configuration_url: https://www.ccei-pool.com/fr/produit/antea-vs
-        manufacturer: CCEI
-        model: AnteaVS
-        name: AnteaVS
-        identifiers: AnteaVS
-
-- sensor:
-    name: Code erreur
-    state_topic: "anteavs_XXXXXXXXXX/u32_r/error/info/reported"
-    unique_id: anteavs_XXXXXXXXXX.error
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/antea-vs
         manufacturer: CCEI
@@ -160,8 +172,12 @@
 
 - sensor:
     name: RSSI
-    state_topic: "phileox_XXXXXXXXXX/i8_r/rssi/info/reported"
-    unique_id: phileox_XXXXXXXXXX.rssi
+    state_topic: "phileox_XXXXXXXXXXX/i8_r/rssi/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.rssi
+    device_class: signal_strength
+    unit_of_measurement: "dBm"
+    state_class: measurement
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
@@ -173,8 +189,9 @@
 
 - sensor:
     name: ID
-    state_topic: "phileox_XXXXXXXXXX/s44_r/device_id/info/reported"
-    unique_id: phileox_XXXXXXXXXX.device_id
+    state_topic: "phileox_XXXXXXXXXXX/s44_r/device_id/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.device_id
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
@@ -185,8 +202,9 @@
 
 - sensor:
     name: Numéro de série
-    state_topic: "phileox_XXXXXXXXXX/s33_r/serial_num/info/reported"
-    unique_id: phileox_XXXXXXXXXX.serial_num
+    state_topic: "phileox_XXXXXXXXXXX/s33_r/serial_num/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.serial_num
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
@@ -197,11 +215,13 @@
 
 - sensor:
     name: Version du firmware
-    state_topic: "phileox_XXXXXXXXXX/u16_r/sw_vers/info/reported"
-    unique_id: phileox_XXXXXXXXXX.sw_vers
+    state_topic: "phileox_XXXXXXXXXXX/u16_r/sw_vers/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.sw_vers
+    entity_category: diagnostic
     enabled_by_default: false
     value_template: >-
-      {{ float('%0x' % value | int(0))/100 }}
+        {{ '%.2f' | format((('%0x' % (value | int(0))) | float) / 100) }}
+    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
         manufacturer: CCEI
@@ -211,9 +231,22 @@
 
 - sensor:
     name: Version du matériel
-    state_topic: "phileox_XXXXXXXXXX/u8_r/hw_vers/info/reported"
-    unique_id: phileox_XXXXXXXXXX.hw_vers
+    state_topic: "phileox_XXXXXXXXXXX/u8_r/hw_vers/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.hw_vers
+    entity_category: diagnostic
     enabled_by_default: false
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
+        manufacturer: CCEI
+        model: Phileo VP
+        name: Phileo VP
+        identifiers: Phileo VP
+
+- sensor:
+    name: Code erreur
+    state_topic: "phileox_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.error
+    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
         manufacturer: CCEI
@@ -223,10 +256,12 @@
 
 - number:
     name: Consigne pH
-    command_topic: "phileox_XXXXXXXXXX/u16_w/consigne_ph/consigne/desired"
-    state_topic: "phileox_XXXXXXXXXX/u16_w/consigne_ph/consigne/reported"
-    unique_id: "phileox_XXXXXXXXXX.consigne_ph"
+    command_topic: "phileox_XXXXXXXXXXX/u16_w/consigne_ph/consigne/desired"
+    state_topic: "phileox_XXXXXXXXXXX/u16_w/consigne_ph/consigne/reported"
+    unique_id: "phileox_XXXXXXXXXXX.consigne_ph"
     device_class: "ph"
+    entity_category: config
+    icon: mdi:target
     mode: box
     command_template: >-
       {{ float(value) * 100 }}
@@ -244,10 +279,11 @@
 
 - number:
     name: Volume max injecté en 24 heures
-    command_topic: "phileox_XXXXXXXXXX/u16_w/vol_max_24h/info/desired"
-    state_topic: "phileox_XXXXXXXXXX/u16_w/vol_max_24h/info/reported"
-    unique_id: "phileox_XXXXXXXXXX.vol_max_24h"
+    command_topic: "phileox_XXXXXXXXXXX/u16_w/vol_max_24h/info/desired"
+    state_topic: "phileox_XXXXXXXXXXX/u16_w/vol_max_24h/info/reported"
+    unique_id: "phileox_XXXXXXXXXXX.vol_max_24h"
     unit_of_measurement: "L/day"
+    entity_category: config
     command_template: >-
         {{ float(value) * 100 }}
     value_template: >-
@@ -265,10 +301,11 @@
 
 - number:
     name: Volume du conteneur
-    command_topic: "phileox_XXXXXXXXXX/u16_w/vol_bac/info/desired"
-    state_topic: "phileox_XXXXXXXXXX/u16_w/vol_bac/info/reported"
-    unique_id: "phileox_XXXXXXXXXX.vol_bac"
+    command_topic: "phileox_XXXXXXXXXXX/u16_w/vol_bac/info/desired"
+    state_topic: "phileox_XXXXXXXXXXX/u16_w/vol_bac/info/reported"
+    unique_id: "phileox_XXXXXXXXXXX.vol_bac"
     unit_of_measurement: "L"
+    icon: mdi:bottle-tonic-outline
     command_template: >-
         {{ int(value) * 100 }}
     value_template: >-
@@ -286,8 +323,8 @@
 
 - sensor:
     name: Valeur du pH
-    state_topic: "phileox_XXXXXXXXXX/u16_r/value_ph/value/reported"
-    unique_id: phileox_XXXXXXXXXX.value_ph
+    state_topic: "phileox_XXXXXXXXXXX/u16_r/value_ph/value/reported"
+    unique_id: phileox_XXXXXXXXXXX.value_ph
     device_class: "ph"
     state_class: "measurement"
     value_template: >-
@@ -306,8 +343,10 @@
 
 - sensor:
     name: Mode du pH
-    state_topic: "phileox_XXXXXXXXXX/u8_r/mode_ph/info/reported"
-    unique_id: phileox_XXXXXXXXXX.mode_ph
+    state_topic: "phileox_XXXXXXXXXXX/u8_r/mode_ph/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.mode_ph
+    entity_category: diagnostic
+    icon: mdi:ph
     value_template: >-
         {%- set mapper = {
           '0': 'pH-',
@@ -323,9 +362,10 @@
 
 - sensor:
     name: Dernière Calibration
-    state_topic: "phileox_XXXXXXXXXX/u32_w/date_mes_ph/info/reported"
-    unique_id: phileox_XXXXXXXXXX.date_mes_ph
+    state_topic: "phileox_XXXXXXXXXXX/u32_w/date_mes_ph/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.date_mes_ph
     device_class: timestamp
+    entity_category: diagnostic
     value_template: >-
         {{ (value | as_datetime | as_local).isoformat() }}
     device:
@@ -337,8 +377,8 @@
 
 - sensor:
     name: Volume injecté 24h
-    state_topic: "phileox_XXXXXXXXXX/u16_r/vol_24h_inject/value/reported"
-    unique_id: phileox_XXXXXXXXXX.vol_24h_inject
+    state_topic: "phileox_XXXXXXXXXXX/u16_r/vol_24h_inject/value/reported"
+    unique_id: phileox_XXXXXXXXXXX.vol_24h_inject
     unit_of_measurement: "L"
     device_class: volume
     state_class: "total_increasing"
@@ -353,8 +393,8 @@
 
 - sensor:
     name: Volume injecté total
-    state_topic: "phileox_XXXXXXXXXX/u16_r/vol_tot_inject/value/reported"
-    unique_id: phileox_XXXXXXXXXX.vol_tot_inject
+    state_topic: "phileox_XXXXXXXXXXX/u16_r/vol_tot_inject/value/reported"
+    unique_id: phileox_XXXXXXXXXXX.vol_tot_inject
     unit_of_measurement: "L"
     device_class: volume
     state_class: "total"
@@ -368,9 +408,11 @@
         identifiers: Phileo VP
 
 - binary_sensor:
-    name: Injection en cours
-    state_topic: "phileox_XXXXXXXXXX/u8_r/inject_on/value/reported"
-    unique_id: phileox_XXXXXXXXXX.inject_on
+    name: Pompe doseuse
+    state_topic: "phileox_XXXXXXXXXXX/u8_r/inject_on/value/reported"
+    unique_id: phileox_XXXXXXXXXXX.inject_on
+    device_class: running
+    icon: mdi:pump
     value_template: >-
         {%- set mapper = {
           '0': 'OFF',
@@ -386,8 +428,8 @@
 
 - binary_sensor:
     name: Détection de flux
-    state_topic: "phileox_XXXXXXXXXX/u8_r/flow_on/value/reported"
-    unique_id: phileox_XXXXXXXXXX.flow_on
+    state_topic: "phileox_XXXXXXXXXXX/u8_r/flow_on/value/reported"
+    unique_id: phileox_XXXXXXXXXXX.flow_on
     value_template: >-
         {%- set mapper = {
           '0': 'OFF',
@@ -403,22 +445,12 @@
 
 - switch:
     name: Mode Hiver
-    state_topic: "phileox_XXXXXXXXXX/u8_w/winter_mode/info/reported"
-    command_topic: "phileox_XXXXXXXXXX/u8_w/winter_mode/info/desired"
-    unique_id: phileox_XXXXXXXXXX.winter_mode
+    state_topic: "phileox_XXXXXXXXXXX/u8_w/winter_mode/info/reported"
+    command_topic: "phileox_XXXXXXXXXXX/u8_w/winter_mode/info/desired"
+    unique_id: phileox_XXXXXXXXXXX.winter_mode
+    icon: mdi:snowflake
     payload_off: "0"
     payload_on: "1"
-    device:
-        configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
-        manufacturer: CCEI
-        model: Phileo VP
-        name: Phileo VP
-        identifiers: Phileo VP
-
-- sensor:
-    name: Code erreur
-    state_topic: "phileox_XXXXXXXXXX/u32_r/error/info/reported"
-    unique_id: phileox_XXXXXXXXXX.error
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
         manufacturer: CCEI
@@ -428,8 +460,8 @@
         
 - binary_sensor:
     name: Dose journalière atteinte
-    state_topic: "phileox_XXXXXXXXXX/u32_r/error/value/reported"
-    unique_id: phileox_XXXXXXXXXX.error_bit31
+    state_topic: "phileox_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: phileox_XXXXXXXXXXX.error_bit31
     value_template: >-
         {%- if (value | int(0) | bitwise_and(2147483648)) > 0 -%}
           ON
@@ -449,8 +481,12 @@
 
 - sensor:
     name: RSSI
-    state_topic: "oxeox_XXXXXXXXXX/i8_r/rssi/info/reported"
-    unique_id: oxeox_XXXXXXXXXX.rssi
+    state_topic: "oxeox_XXXXXXXXXXX/i8_r/rssi/info/reported"
+    unique_id: oxeox_XXXXXXXXXXX.rssi
+    device_class: signal_strength
+    unit_of_measurement: "dBm"
+    state_class: measurement
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
@@ -462,8 +498,9 @@
 
 - sensor:
     name: ID
-    state_topic: "oxeox_XXXXXXXXXX/s44_r/device_id/info/reported"
-    unique_id: oxeox_XXXXXXXXXX.device_id
+    state_topic: "oxeox_XXXXXXXXXXX/s44_r/device_id/info/reported"
+    unique_id: oxeox_XXXXXXXXXXX.device_id
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
@@ -474,9 +511,10 @@
 
 - sensor:
     name: Numéro de série
-    state_topic: "oxeox_XXXXXXXXXX/s33_r/serial_num/info/reported"
-    unique_id: oxeox_XXXXXXXXXX.serial_num
+    state_topic: "oxeox_XXXXXXXXXXX/s33_r/serial_num/info/reported"
+    unique_id: oxeox_XXXXXXXXXXX.serial_num
     enabled_by_default: false
+    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
         manufacturer: CCEI
@@ -486,11 +524,13 @@
 
 - sensor:
     name: Version du firmware
-    state_topic: "oxeox_XXXXXXXXXX/u16_r/sw_vers/info/reported"
-    unique_id: oxeox_XXXXXXXXXX.sw_vers
+    state_topic: "oxeox_XXXXXXXXXXX/u16_r/sw_vers/info/reported"
+    unique_id: oxeox_XXXXXXXXXXX.sw_vers
+    entity_category: diagnostic
     enabled_by_default: false
     value_template: >-
-        {{ float('%0x' % value | int(0))/100 }}
+        {{ '%.2f' | format((('%0x' % (value | int(0))) | float) / 100) }}
+    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
         manufacturer: CCEI
@@ -500,9 +540,22 @@
 
 - sensor:
     name: Version du matériel
-    state_topic: "oxeox_XXXXXXXXXX/u8_r/hw_vers/info/reported"
-    unique_id: oxeox_XXXXXXXXXX.hw_vers
+    state_topic: "oxeox_XXXXXXXXXXX/u8_r/hw_vers/info/reported"
+    unique_id: oxeox_XXXXXXXXXXX.hw_vers
+    entity_category: diagnostic
     enabled_by_default: false
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
+        manufacturer: CCEI
+        model: Oxeo VP
+        name: Oxeo VP
+        identifiers: Oxeo VP
+
+- sensor:
+    name: Code erreur
+    state_topic: "oxeox_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: oxeox_XXXXXXXXXXX.error
+    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
         manufacturer: CCEI
@@ -512,11 +565,13 @@
 
 - number:
     name: Consigne ORP
-    command_topic: "oxeox_XXXXXXXXXX/u16_w/consigne_orp/consigne/desired"
-    state_topic: "oxeox_XXXXXXXXXX/u16_w/consigne_orp/consigne/reported"
-    unique_id: "oxeox_XXXXXXXXXX.consigne_orp"
+    command_topic: "oxeox_XXXXXXXXXXX/u16_w/consigne_orp/consigne/desired"
+    state_topic: "oxeox_XXXXXXXXXXX/u16_w/consigne_orp/consigne/reported"
+    unique_id: "oxeox_XXXXXXXXXXX.consigne_orp"
     unit_of_measurement: "mV"
     device_class: voltage
+    entity_category: config
+    icon: mdi:target
     mode: box
     command_template: >-
         {{ float(value) }}
@@ -534,10 +589,11 @@
 
 - number:
     name: Volume max injecté en 24 heures
-    command_topic: "oxeox_XXXXXXXXXX/u16_w/vol_max_24h/info/desired"
-    state_topic: "oxeox_XXXXXXXXXX/u16_w/vol_max_24h/info/reported"
-    unique_id: "oxeox_XXXXXXXXXX.vol_max_24h"
+    command_topic: "oxeox_XXXXXXXXXXX/u16_w/vol_max_24h/info/desired"
+    state_topic: "oxeox_XXXXXXXXXXX/u16_w/vol_max_24h/info/reported"
+    unique_id: "oxeox_XXXXXXXXXXX.vol_max_24h"
     unit_of_measurement: "L/day"
+    entity_category: config
     command_template: >-
         {{ float(value) * 100 }}
     value_template: >-
@@ -555,10 +611,11 @@
 
 - number:
     name: Volume du conteneur
-    command_topic: "oxeox_XXXXXXXXXX/u16_w/vol_bac/info/desired"
-    state_topic: "oxeox_XXXXXXXXXX/u16_w/vol_bac/info/reported"
-    unique_id: "oxeox_XXXXXXXXXX.vol_bac"
+    command_topic: "oxeox_XXXXXXXXXXX/u16_w/vol_bac/info/desired"
+    state_topic: "oxeox_XXXXXXXXXXX/u16_w/vol_bac/info/reported"
+    unique_id: "oxeox_XXXXXXXXXXX.vol_bac"
     unit_of_measurement: "L"
+    icon: mdi:bottle-tonic-outline
     command_template: >-
         {{ int(value) * 100 }}
     value_template: >-
@@ -576,8 +633,8 @@
 
 - sensor:
     name: Valeur du ORP
-    state_topic: "oxeox_XXXXXXXXXX/u16_r/value_orp/value/reported"
-    unique_id: oxeox_XXXXXXXXXX.value_orp
+    state_topic: "oxeox_XXXXXXXXXXX/u16_r/value_orp/value/reported"
+    unique_id: oxeox_XXXXXXXXXXX.value_orp
     device_class: "voltage"
     unit_of_measurement: "mV"
     state_class: "measurement"
@@ -597,9 +654,10 @@
 
 - sensor:
     name: Dernière Calibration
-    state_topic: "oxeox_XXXXXXXXXX/u32_w/date_mes_orp/info/reported"
-    unique_id: oxeox_XXXXXXXXXX.date_mes_orp
+    state_topic: "oxeox_XXXXXXXXXXX/u32_w/date_mes_orp/info/reported"
+    unique_id: oxeox_XXXXXXXXXXX.date_mes_orp
     device_class: timestamp
+    entity_category: diagnostic
     value_template: >-
         {{ (value | as_datetime | as_local).isoformat() }}
     device:
@@ -611,8 +669,8 @@
 
 - sensor:
     name: Volume injecté 24h
-    state_topic: "oxeox_XXXXXXXXXX/u16_r/vol_24h_inject/value/reported"
-    unique_id: oxeox_XXXXXXXXXX.vol_24h_inject
+    state_topic: "oxeox_XXXXXXXXXXX/u16_r/vol_24h_inject/value/reported"
+    unique_id: oxeox_XXXXXXXXXXX.vol_24h_inject
     unit_of_measurement: "L"
     device_class: volume
     state_class: "total_increasing"
@@ -627,8 +685,8 @@
 
 - sensor:
     name: Volume injecté total
-    state_topic: "oxeox_XXXXXXXXXX/u16_r/vol_tot_inject/value/reported"
-    unique_id: oxeox_XXXXXXXXXX.vol_tot_inject
+    state_topic: "oxeox_XXXXXXXXXXX/u16_r/vol_tot_inject/value/reported"
+    unique_id: oxeox_XXXXXXXXXXX.vol_tot_inject
     unit_of_measurement: "L"
     device_class: volume
     state_class: "total"
@@ -642,9 +700,11 @@
         identifiers: Oxeo VP
 
 - binary_sensor:
-    name: Injection en cours
-    state_topic: "oxeox_XXXXXXXXXX/u8_r/inject_on/value/reported"
-    unique_id: oxeox_XXXXXXXXXX.inject_on
+    name: Pompe doseuse
+    state_topic: "oxeox_XXXXXXXXXXX/u8_r/inject_on/value/reported"
+    unique_id: oxeox_XXXXXXXXXXX.inject_on
+    device_class: running
+    icon: mdi:pump
     value_template: >-
         {%- set mapper = {
           '0': 'OFF',
@@ -660,9 +720,10 @@
 
 - switch:
     name: Priorité pH
-    state_topic: "oxeox_XXXXXXXXXX/u8_w/priority/info/reported"
-    command_topic: "oxeox_XXXXXXXXXX/u8_w/priority/info/desired"
-    unique_id: oxeox_XXXXXXXXXX.priority_ph
+    state_topic: "oxeox_XXXXXXXXXXX/u8_w/priority/info/reported"
+    command_topic: "oxeox_XXXXXXXXXXX/u8_w/priority/info/desired"
+    unique_id: oxeox_XXXXXXXXXXX.priority_ph
+    entity_category: config
     payload_off: "0"
     payload_on: "1"
     device:
@@ -674,22 +735,12 @@
 
 - switch:
     name: Mode Hiver
-    state_topic: "oxeox_XXXXXXXXXX/u8_w/winter_mode/info/reported"
-    command_topic: "oxeox_XXXXXXXXXX/u8_w/winter_mode/info/desired"
-    unique_id: oxeox_XXXXXXXXXX.winter_mode
+    state_topic: "oxeox_XXXXXXXXXXX/u8_w/winter_mode/info/reported"
+    command_topic: "oxeox_XXXXXXXXXXX/u8_w/winter_mode/info/desired"
+    unique_id: oxeox_XXXXXXXXXXX.winter_mode
+    icon: mdi:snowflake
     payload_off: "0"
     payload_on: "1"
-    device:
-        configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
-        manufacturer: CCEI
-        model: Oxeo VP
-        name: Oxeo VP
-        identifiers: Oxeo VP
-
-- sensor:
-    name: Code erreur
-    state_topic: "oxeox_XXXXXXXXXX/u32_r/error/info/reported"
-    unique_id: oxeox_XXXXXXXXXX.error
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
         manufacturer: CCEI
@@ -699,8 +750,8 @@
         
 - binary_sensor:
     name: Dose journalière atteinte
-    state_topic: "oxeox_XXXXXXXXXX/u32_r/error/value/reported"
-    unique_id: oxeox_XXXXXXXXXX.error_bit31
+    state_topic: "oxeox_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: oxeox_XXXXXXXXXXX.error_bit31
     value_template: >-
         {%- if (value | int(0) | bitwise_and(2147483648)) > 0 -%}
           ON
@@ -720,8 +771,12 @@
 
 - sensor:
     name: RSSI
-    state_topic: "tild_XXXXXXXXXX/i8_r/rssi/info/reported"
-    unique_id: tild_XXXXXXXXXX.rssi
+    state_topic: "tild_XXXXXXXXXXX/i8_r/rssi/info/reported"
+    unique_id: tild_XXXXXXXXXXX.rssi
+    device_class: signal_strength
+    unit_of_measurement: "dBm"
+    state_class: measurement
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
@@ -732,8 +787,9 @@
 
 - sensor:
     name: ID
-    state_topic: "tild_XXXXXXXXXX/s44_r/device_id/info/reported"
-    unique_id: tild_XXXXXXXXXX.device_id
+    state_topic: "tild_XXXXXXXXXXX/s44_r/device_id/info/reported"
+    unique_id: tild_XXXXXXXXXXX.device_id
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
@@ -744,8 +800,9 @@
 
 - sensor:
     name: Numéro de série
-    state_topic: "tild_XXXXXXXXXX/s33_r/serial_num/info/reported"
-    unique_id: tild_XXXXXXXXXX.serial_num
+    state_topic: "tild_XXXXXXXXXXX/s33_r/serial_num/info/reported"
+    unique_id: tild_XXXXXXXXXXX.serial_num
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
@@ -756,11 +813,13 @@
 
 - sensor:
     name: Version du firmware
-    state_topic: "tild_XXXXXXXXXX/u16_r/sw_vers/info/reported"
-    unique_id: tild_XXXXXXXXXX.sw_vers
+    state_topic: "tild_XXXXXXXXXXX/u16_r/sw_vers/info/reported"
+    unique_id: tild_XXXXXXXXXXX.sw_vers
+    entity_category: diagnostic
     enabled_by_default: false
     value_template: >-
-        {{ float('%0x' % value | int(0))/100 }}
+        {{ '%.2f' | format((('%0x' % (value | int(0))) | float) / 100) }}
+    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
         manufacturer: CCEI
@@ -770,8 +829,9 @@
 
 - sensor:
     name: Version du matériel
-    state_topic: "tild_XXXXXXXXXX/u8_r/hw_vers/info/reported"
-    unique_id: tild_XXXXXXXXXX.hw_vers
+    state_topic: "tild_XXXXXXXXXXX/u8_r/hw_vers/info/reported"
+    unique_id: tild_XXXXXXXXXXX.hw_vers
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
@@ -782,12 +842,13 @@
 
 - sensor:
     name: Température d'eau
-    state_topic: "tild_XXXXXXXXXX/u16_r/value_temp/value/reported"
-    unique_id: "tild_XXXXXXXXXX.value_temp"
+    state_topic: "tild_XXXXXXXXXXX/u16_r/value_temp/value/reported"
+    unique_id: "tild_XXXXXXXXXXX.value_temp"
     device_class: "temperature"
     unit_of_measurement: "°C"
     state_class: "measurement"
     suggested_display_precision: 1
+    icon: mdi:thermometer-water
     value_template: >-
         {%- set v = value | float(default=65535) -%}
         {%- if v in [65534, 65535] -%}
@@ -804,13 +865,14 @@
 
 - light:
     name: Éclairage
-    state_topic: "tild_XXXXXXXXXX/u8_w/light_state/info/reported"
-    command_topic: "tild_XXXXXXXXXX/u8_w/light_state/info/desired"
-    unique_id: tild_XXXXXXXXXX.light_state
+    state_topic: "tild_XXXXXXXXXXX/u8_w/light_state/info/reported"
+    command_topic: "tild_XXXXXXXXXXX/u8_w/light_state/info/desired"
+    unique_id: tild_XXXXXXXXXXX.light_state
+    icon: mdi:lightbulb
     payload_off: "0"
     payload_on: "1"
-    brightness_state_topic: "tild_XXXXXXXXXX/u8_w/light_bright/info/reported"
-    brightness_command_topic: "tild_XXXXXXXXXX/u8_w/light_bright/info/desired"
+    brightness_state_topic: "tild_XXXXXXXXXXX/u8_w/light_bright/info/reported"
+    brightness_command_topic: "tild_XXXXXXXXXXX/u8_w/light_bright/info/desired"
     brightness_command_template: >-
         {%- if value < 100 -%}
           0
@@ -829,8 +891,8 @@
           '3': 255
         } -%}
         {{ mapper.get(value, 'unknown (' ~ value ~ ')') }}
-    effect_command_topic: "tild_XXXXXXXXXX/u8_w/light_code/info/desired"
-    effect_state_topic: "tild_XXXXXXXXXX/u8_w/light_code/info/reported"
+    effect_command_topic: "tild_XXXXXXXXXXX/u8_w/light_code/info/desired"
+    effect_state_topic: "tild_XXXXXXXXXXX/u8_w/light_code/info/reported"
     effect_list:
         - "Warm"
         - "Cold"
@@ -903,9 +965,9 @@
 
 - number:
     name: Vitesse Effets 
-    command_topic: "tild_XXXXXXXXXX/u8_w/light_speed/info/desired"
-    state_topic: "tild_XXXXXXXXXX/u8_w/light_speed/info/reported"
-    unique_id: tild_XXXXXXXXXX.light_speed
+    command_topic: "tild_XXXXXXXXXXX/u8_w/light_speed/info/desired"
+    state_topic: "tild_XXXXXXXXXXX/u8_w/light_speed/info/reported"
+    unique_id: tild_XXXXXXXXXXX.light_speed
     mode: slider
     command_template: >-
         {{ float(value) }}
@@ -923,9 +985,10 @@
 
 - select:
     name: Luminosité
-    command_topic: "tild_XXXXXXXXXX/u8_w/light_bright/info/desired"
-    state_topic: "tild_XXXXXXXXXX/u8_w/light_bright/info/reported"
-    unique_id: tild_XXXXXXXXXX.light_bright
+    command_topic: "tild_XXXXXXXXXXX/u8_w/light_bright/info/desired"
+    state_topic: "tild_XXXXXXXXXXX/u8_w/light_bright/info/reported"
+    unique_id: tild_XXXXXXXXXXX.light_bright
+    icon: mdi:brightness-6
     options:
         - "25%"
         - "50%"
@@ -956,8 +1019,9 @@
         
 - sensor:
     name: Effet Éclairage 
-    state_topic: "tild_XXXXXXXXXX/u8_w/light_code/info/reported"
-    unique_id: tild_XXXXXXXXXX.light_code_stat
+    state_topic: "tild_XXXXXXXXXXX/u8_w/light_code/info/reported"
+    unique_id: tild_XXXXXXXXXXX.light_code_stat
+    icon: mdi:palette-outline
     value_template: >-
         {%- set mapper = {
           '0': 'Warm',
@@ -989,9 +1053,10 @@
 
 - switch:
     name: "Filtration Marche Continue"
-    state_topic: "tild_XXXXXXXXXX/u16_w/filt_state/info/reported"
-    command_topic: "tild_XXXXXXXXXX/u16_w/filt_state/info/desired"
-    unique_id: "tild_XXXXXXXXXX.filt_state_continuous"
+    state_topic: "tild_XXXXXXXXXXX/u16_w/filt_state/info/reported"
+    command_topic: "tild_XXXXXXXXXXX/u16_w/filt_state/info/desired"
+    unique_id: "tild_XXXXXXXXXXX.filt_state_continuous"
+    icon: mdi:fan
     payload_on: 1
     payload_off: 0
     value_template: >-
@@ -1016,8 +1081,9 @@
 
 - sensor:
     name: "Statut Filtration"
-    unique_id: tild_XXXXXXXXXX.filt_state
-    state_topic: "tild_XXXXXXXXXX/u16_w/filt_state/info/reported"
+    unique_id: tild_XXXXXXXXXXX.filt_state
+    state_topic: "tild_XXXXXXXXXXX/u16_w/filt_state/info/reported"
+    icon: mdi:fan
     value_template: >-
         {%- set val = value | int(0) -%}
         {%- set causes = [] -%}
@@ -1062,8 +1128,9 @@
 
 - binary_sensor:
     name: "État Filtration"
-    unique_id: tild_XXXXXXXXXX.filt_state_status_etat
-    state_topic: "tild_XXXXXXXXXX/u16_w/filt_state/info/reported"
+    unique_id: tild_XXXXXXXXXXX.filt_state_status_etat
+    state_topic: "tild_XXXXXXXXXXX/u16_w/filt_state/info/reported"
+    icon: mdi:fan
     value_template: >-
         {%- set mapper = {
           '0': 'OFF',
@@ -1085,8 +1152,9 @@
 
 - sensor:
     name: "Type Auxiliaire"
-    unique_id: tild_XXXXXXXXXX.aux_type
-    state_topic: "tild_XXXXXXXXXX/u8_w/aux_type/info/reported"
+    unique_id: tild_XXXXXXXXXXX.aux_type
+    state_topic: "tild_XXXXXXXXXXX/u8_w/aux_type/info/reported"
+    entity_category: diagnostic
     value_template: >-
         {%- set mapper = {
           '1': 'Aucun',
@@ -1124,9 +1192,10 @@
 
 - switch:
     name: Auxiliaire Marche Continue
-    state_topic: "tild_XXXXXXXXXX/u16_w/aux_conf/info/reported"
-    command_topic: "tild_XXXXXXXXXX/u16_w/aux_conf/info/desired"
-    unique_id: tild_XXXXXXXXXX.aux_conf_switch
+    state_topic: "tild_XXXXXXXXXXX/u16_w/aux_conf/info/reported"
+    command_topic: "tild_XXXXXXXXXXX/u16_w/aux_conf/info/desired"
+    unique_id: tild_XXXXXXXXXXX.aux_conf_switch
+    icon: mdi:heat-pump
     payload_off: 14
     payload_on: 15
     value_template: >-
@@ -1142,9 +1211,10 @@
 
 - select:
     name: Auxiliaire Mode Fonctionnement
-    state_topic: "tild_XXXXXXXXXX/u16_w/aux_conf/info/reported"
-    command_topic: "tild_XXXXXXXXXX/u16_w/aux_conf/info/desired"
-    unique_id: tild_XXXXXXXXXX.aux_conf_select
+    state_topic: "tild_XXXXXXXXXXX/u16_w/aux_conf/info/reported"
+    command_topic: "tild_XXXXXXXXXXX/u16_w/aux_conf/info/desired"
+    unique_id: tild_XXXXXXXXXXX.aux_conf_select
+    entity_category: config
     options:
         - "Programme"
         - "Programme & Forcer filtration"
@@ -1175,8 +1245,9 @@
 
 - sensor:
     name: "Statut Auxiliaire"
-    unique_id: tild_XXXXXXXXXX.aux_state_detail
-    state_topic: "tild_XXXXXXXXXX/u8_r/aux_state/info/reported"
+    state_topic: "tild_XXXXXXXXXXX/u8_r/aux_state/info/reported"
+    unique_id: tild_XXXXXXXXXXX.aux_state_detail
+    icon: mdi:heat-pump
     value_template: >-
         {%- set mapper = {
           '0': 'Arrêté',
@@ -1197,8 +1268,9 @@
 
 - binary_sensor:
     name: État Auxiliaire 
-    state_topic: "tild_XXXXXXXXXX/u8_r/aux_state/info/reported"
-    unique_id: tild_XXXXXXXXXX.aux_state
+    state_topic: "tild_XXXXXXXXXXX/u8_r/aux_state/info/reported"
+    unique_id: tild_XXXXXXXXXXX.aux_state
+    icon: mdi:heat-pump
     value_template: >-
         {%- set mapper = {
           '0': 'OFF',
@@ -1219,9 +1291,10 @@
 
 - select:
     name: Température protection Gel
-    command_topic: "tild_XXXXXXXXXX/u8_w/frost_free/info/desired"
-    state_topic: "tild_XXXXXXXXXX/u8_w/frost_free/info/reported"
-    unique_id: tild_XXXXXXXXXX.frost_free_select
+    command_topic: "tild_XXXXXXXXXXX/u8_w/frost_free/info/desired"
+    state_topic: "tild_XXXXXXXXXXX/u8_w/frost_free/info/reported"
+    unique_id: tild_XXXXXXXXXXX.frost_free_select
+    entity_category: config
     options:
         - "Off"
         - "0°C"
@@ -1252,8 +1325,9 @@
 
 - sensor:
     name: Programme Éclairage Brut
-    state_topic: "tild_XXXXXXXXXX/s44_w/light_sched/info/reported"
-    unique_id: tild_XXXXXXXXXX.light_sched
+    state_topic: "tild_XXXXXXXXXXX/s44_w/light_sched/info/reported"
+    unique_id: tild_XXXXXXXXXXX.light_sched
+    entity_category: diagnostic
     enabled_by_default: false
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
@@ -1264,9 +1338,10 @@
 
 - sensor:
     name: Programme Auxiliaire Brut
-    state_topic: "tild_XXXXXXXXXX/s44_w/aux_sched/info/reported"
-    unique_id: tild_XXXXXXXXXX.aux_sched
-    enabled_by_default: false
+    state_topic: "tild_XXXXXXXXXXX/s44_w/aux_sched/info/reported"
+    unique_id: tild_XXXXXXXXXXX.aux_sched
+    entity_category: diagnostic
+    enabled_by_default: true
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
         manufacturer: CCEI
@@ -1276,9 +1351,10 @@
 
 - sensor:
     name: Programme Filtration Brut
-    state_topic: "tild_XXXXXXXXXX/s128_w/filt_sched/info/reported"
-    unique_id: tild_XXXXXXXXXX.filt_sched
-    enabled_by_default: false
+    state_topic: "tild_XXXXXXXXXXX/s128_w/filt_sched/info/reported"
+    unique_id: tild_XXXXXXXXXXX.filt_sched
+    entity_category: diagnostic
+    enabled_by_default: true
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
         manufacturer: CCEI
@@ -1288,9 +1364,11 @@
 
 - switch:
     name: "Forcer Éclairage pendant Filtration"
-    state_topic: "tild_XXXXXXXXXX/u8_w/filt_light_force/info/reported"
-    command_topic: "tild_XXXXXXXXXX/u8_w/filt_light_force/info/desired"
-    unique_id: "tild_XXXXXXXXXX.filt_light_force"
+    state_topic: "tild_XXXXXXXXXXX/u8_w/filt_light_force/info/reported"
+    command_topic: "tild_XXXXXXXXXXX/u8_w/filt_light_force/info/desired"
+    unique_id: "tild_XXXXXXXXXXX.filt_light_force"
+    entity_category: config
+    icon: mdi:lightbulb-auto
     payload_on: 1
     payload_off: 0
     value_template: >-
@@ -1310,8 +1388,8 @@
 
 - binary_sensor:
     name: Détection de Flux
-    state_topic: "tild_XXXXXXXXXX/u8_r/flow_on/value/reported"
-    unique_id: tild_XXXXXXXXXX.flow_on
+    state_topic: "tild_XXXXXXXXXXX/u8_r/flow_on/value/reported"
+    unique_id: tild_XXXXXXXXXXX.flow_on
     value_template: >-
         {%- set mapper = {
           '0': 'OFF',
@@ -1327,8 +1405,8 @@
 
 - binary_sensor:
     name: Volet fermé
-    state_topic: "tild_XXXXXXXXXX/u8_r/couv_on/value/reported"
-    unique_id: tild_XXXXXXXXXX.couv_on
+    state_topic: "tild_XXXXXXXXXXX/u8_r/couv_on/value/reported"
+    unique_id: tild_XXXXXXXXXXX.couv_on
     value_template: >-
         {%- set mapper = {
           '0': 'OFF',
@@ -1344,8 +1422,8 @@
         
 - sensor:
     name: Minuterie Éclairage
-    state_topic: "tild_XXXXXXXXXX/u32_w/light_timer/info/reported"
-    unique_id: tild_XXXXXXXXXX.light_timer
+    state_topic: "tild_XXXXXXXXXXX/u32_w/light_timer/info/reported"
+    unique_id: tild_XXXXXXXXXXX.light_timer
     device_class: timestamp
     value_template: >-
         {{ (value | as_datetime | as_local).isoformat() }}
@@ -1356,13 +1434,43 @@
         name: Tild VP
         identifiers: Tild VP
 
+- sensor:
+    name: Mise en service
+    state_topic: "tild_XXXXXXXXXXX/u32_w/date_mes/info/reported"
+    unique_id: tild_XXXXXXXXXXX.date_mes
+    device_class: timestamp
+    entity_category: diagnostic
+    enabled_by_default: false
+    value_template: >-
+        {{ (value | as_datetime | as_local).isoformat() }}
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
+        manufacturer: CCEI
+        model: Tild VP
+        name: Tild VP
+        identifiers: Tild VP
+
+- sensor:
+    name: Code erreur
+    state_topic: "tild_XXXXXXXXXXX/u32_r/error/info/reported"
+    unique_id: tild_XXXXXXXXXXX.error
+    entity_category: diagnostic
+    device:
+        configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
+        manufacturer: CCEI
+        model: Tild VP
+        name: Tild VP
+        identifiers: Tild VP
+
 - number:
     name: Consigne Température
-    command_topic: "tild_XXXXXXXXXX/u16_w/consigne_temp/consigne/desired"
-    state_topic: "tild_XXXXXXXXXX/u16_w/consigne_temp/consigne/reported"
-    unique_id: "tild_XXXXXXXXXX.consigne_temp"
+    command_topic: "tild_XXXXXXXXXXX/u16_w/consigne_temp/consigne/desired"
+    state_topic: "tild_XXXXXXXXXXX/u16_w/consigne_temp/consigne/reported"
+    unique_id: "tild_XXXXXXXXXXX.consigne_temp"
     unit_of_measurement: "°C"
     device_class: "temperature"
+    entity_category: config
+    icon: mdi:thermometer-water
     mode: box
     command_template: >-
       {{ int(value) * 10 }}
@@ -1385,11 +1493,13 @@
 
 - number:
     name: Ajustement Sonde Température
-    command_topic: "tild_XXXXXXXXXX/i8_w/temp_adjust/info/desired"
-    state_topic: "tild_XXXXXXXXXX/i8_w/temp_adjust/info/reported"
-    unique_id: "tild_XXXXXXXXXX.temp_adjust"
+    command_topic: "tild_XXXXXXXXXXX/i8_w/temp_adjust/info/desired"
+    state_topic: "tild_XXXXXXXXXXX/i8_w/temp_adjust/info/reported"
+    unique_id: "tild_XXXXXXXXXXX.temp_adjust"
     unit_of_measurement: "°C"
     device_class: "temperature"
+    entity_category: config
+    icon: mdi:thermometer-lines
     mode: box
     command_template: >-
       {{ (value * 10) | round(0) }}
@@ -1406,40 +1516,14 @@
         name: Tild VP
         identifiers: Tild VP
 
-- sensor:
-    name: Mise en service
-    state_topic: "tild_XXXXXXXXXX/u32_w/date_mes/info/reported"
-    unique_id: tild_XXXXXXXXXX.date_mes
-    device_class: timestamp
-    enabled_by_default: false
-    value_template: >-
-        {{ (value | as_datetime | as_local).isoformat() }}
-    device:
-        configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
-        manufacturer: CCEI
-        model: Tild VP
-        name: Tild VP
-        identifiers: Tild VP
-
-- sensor:
-    name: Code erreur
-    state_topic: "tild_XXXXXXXXXX/u32_r/error/info/reported"
-    unique_id: tild_XXXXXXXXXX.error
-    device:
-        configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
-        manufacturer: CCEI
-        model: Tild VP
-        name: Tild VP
-        identifiers: Tild VP
-
 # Inconnu :
 # Décoder les programmes
-# tild_XXXXXXXXXX/u8_w/aux_temp_hyst/info/reported (10 ?)
-# tild_XXXXXXXXXX/u8_w/winter_mode/info/reported (0) -> pas lié avec les winter_mode des phileo et oxeo
-# tild_XXXXXXXXXX/u16_w/aux_min_temp/info/reported (150 -> 15°)
-# tild_XXXXXXXXXX/u16_w/filt_serv_inter/info/reported (2 ?) -> filtration asservie, 2 = forcée ? 360 Arrêtée
-# tild_XXXXXXXXXX/u16_w/light_cut/info/reported (5 ?) -> pour projecteur avec micro impulsions ?
-# tild_XXXXXXXXXX/i8_w/temp_accuracy/info/reported (360, 20 ?)
+# tild_XXXXXXXXXXX/u8_w/aux_temp_hyst/info/reported (10 ?)
+# tild_XXXXXXXXXXX/u8_w/winter_mode/info/reported (0) -> pas lié avec les winter_mode des phileo et oxeo
+# tild_XXXXXXXXXXX/u16_w/aux_min_temp/info/reported (150 -> 15°)
+# tild_XXXXXXXXXXX/u16_w/filt_serv_inter/info/reported (2 ?) -> filtration asservie, 2 = forcée ? 360 Arrêtée
+# tild_XXXXXXXXXXX/u16_w/light_cut/info/reported (5 ?) -> pour projecteur avec micro impulsions ?
+# tild_XXXXXXXXXXX/i8_w/temp_accuracy/info/reported (360, 20 ?)
 
 # Tild Configuration End
 
