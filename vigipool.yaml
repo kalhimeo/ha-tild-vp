@@ -221,7 +221,6 @@
     enabled_by_default: false
     value_template: >-
         {{ '%.2f' | format((('%0x' % (value | int(0))) | float) / 100) }}
-    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/phileo-vp
         manufacturer: CCEI
@@ -530,7 +529,6 @@
     enabled_by_default: false
     value_template: >-
         {{ '%.2f' | format((('%0x' % (value | int(0))) | float) / 100) }}
-    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/oxeo-vp
         manufacturer: CCEI
@@ -819,7 +817,6 @@
     enabled_by_default: false
     value_template: >-
         {{ '%.2f' | format((('%0x' % (value | int(0))) | float) / 100) }}
-    entity_category: diagnostic
     device:
         configuration_url: https://www.ccei-pool.com/fr/produit/tild-vp
         manufacturer: CCEI
